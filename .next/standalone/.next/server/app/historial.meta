@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(mobile)/layout,_N_T_/(mobile)/historial/layout,_N_T_/(mobile)/historial/page,_N_T_/historial"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KG1vYmlsZSk/historial/__PAGE__",
+    "/!KG1vYmlsZSk/historial",
+    "/!KG1vYmlsZSk",
+    "/_index",
+    "/_head"
+  ]
+}

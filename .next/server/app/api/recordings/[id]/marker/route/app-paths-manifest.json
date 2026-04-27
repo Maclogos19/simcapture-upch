@@ -1,0 +1,3 @@
+{
+  "/api/recordings/[id]/marker/route": "app/api/recordings/[id]/marker/route.js"
+}

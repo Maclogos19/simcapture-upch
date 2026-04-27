@@ -1,0 +1,3 @@
+{
+  "/(mobile)/sesion/[id]/grabacion/page": "app/(mobile)/sesion/[id]/grabacion/page.js"
+}

@@ -1,0 +1,252 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/checklists/[id]",
+      "regex": "^/api/checklists/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/checklists/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/evaluations/[id]",
+      "regex": "^/api/evaluations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/evaluations/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/guides/[id]",
+      "regex": "^/api/guides/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/guides/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/notifications/[id]/read",
+      "regex": "^/api/notifications/([^/]+?)/read(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/notifications/(?<nxtPid>[^/]+?)/read(?:/)?$"
+    },
+    {
+      "page": "/api/recordings/[id]",
+      "regex": "^/api/recordings/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/recordings/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/recordings/[id]/marker",
+      "regex": "^/api/recordings/([^/]+?)/marker(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/recordings/(?<nxtPid>[^/]+?)/marker(?:/)?$"
+    },
+    {
+      "page": "/api/recordings/[id]/note",
+      "regex": "^/api/recordings/([^/]+?)/note(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/recordings/(?<nxtPid>[^/]+?)/note(?:/)?$"
+    },
+    {
+      "page": "/api/reservas/[id]",
+      "regex": "^/api/reservas/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/reservas/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/historial/[id]",
+      "regex": "^/historial/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/historial/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/reservas/[id]",
+      "regex": "^/reservas/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/reservas/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/sesion/[id]/checklist",
+      "regex": "^/sesion/([^/]+?)/checklist(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/sesion/(?<nxtPid>[^/]+?)/checklist(?:/)?$"
+    },
+    {
+      "page": "/sesion/[id]/evaluacion",
+      "regex": "^/sesion/([^/]+?)/evaluacion(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/sesion/(?<nxtPid>[^/]+?)/evaluacion(?:/)?$"
+    },
+    {
+      "page": "/sesion/[id]/grabacion",
+      "regex": "^/sesion/([^/]+?)/grabacion(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/sesion/(?<nxtPid>[^/]+?)/grabacion(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api/ambientes",
+      "regex": "^/api/ambientes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ambientes(?:/)?$"
+    },
+    {
+      "page": "/api/auth/login",
+      "regex": "^/api/auth/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/login(?:/)?$"
+    },
+    {
+      "page": "/api/auth/logout",
+      "regex": "^/api/auth/logout(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/logout(?:/)?$"
+    },
+    {
+      "page": "/api/checklists",
+      "regex": "^/api/checklists(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/checklists(?:/)?$"
+    },
+    {
+      "page": "/api/evaluations",
+      "regex": "^/api/evaluations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/evaluations(?:/)?$"
+    },
+    {
+      "page": "/api/me",
+      "regex": "^/api/me(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/me(?:/)?$"
+    },
+    {
+      "page": "/api/notifications",
+      "regex": "^/api/notifications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/notifications(?:/)?$"
+    },
+    {
+      "page": "/api/recordings",
+      "regex": "^/api/recordings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/recordings(?:/)?$"
+    },
+    {
+      "page": "/api/reservas",
+      "regex": "^/api/reservas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/reservas(?:/)?$"
+    },
+    {
+      "page": "/historial",
+      "regex": "^/historial(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/historial(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/manifest.webmanifest",
+      "regex": "^/manifest\\.webmanifest(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
+    },
+    {
+      "page": "/perfil",
+      "regex": "^/perfil(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/perfil(?:/)?$"
+    },
+    {
+      "page": "/reservas",
+      "regex": "^/reservas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reservas(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

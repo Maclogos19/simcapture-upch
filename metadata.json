@@ -1,0 +1,6 @@
+{
+  "name": "SimCapture UPCH",
+  "description": "Mobile interface for simulation management at Universidad Peruana Cayetano Heredia",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

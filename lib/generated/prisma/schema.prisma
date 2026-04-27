@@ -1,0 +1,489 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Usuario {
+  id              String  @id @default(uuid())
+  nombre          String
+  apellido        String
+  correo          String  @unique
+  usuario         String  @unique
+  tipoDocumento   String  @default("DNI")
+  numeroDocumento String?
+  contrasena      String
+  rol             String //ADMIN, ENGINEER, TECHNICAL, TEACHER, STUDENT, INSTRUCTOR, STORE
+  habilitado      Boolean @default(true)
+
+  fechaCreacion              DateTime
+  escenarioDocentes          EscenarioDocente[]
+  actorProfile               Actor?
+  solicitudesCreadas         SolicitudReabastecimiento[] @relation("SolicitudReabastecimientoSolicitante")
+  solicitudesRevisadas       SolicitudReabastecimiento[] @relation("SolicitudReabastecimientoRevisor")
+  solicitudesModificadas     SolicitudReabastecimiento[] @relation("SolicitudReabastecimientoModificador")
+  notificaciones             Notificacion[]
+  itemsMaestroUltimoPrestamo ItemMaestro[]               @relation("ItemMaestroUltimoPrestamoUsuario")
+  grabaciones                Grabacion[]
+  evaluaciones               EvaluacionSesion[]
+  checklists                 ChecklistPreSesion[]
+}
+
+model Actor {
+  id String @id @default(uuid())
+
+  usuarioId String  @unique
+  usuario   Usuario @relation(fields: [usuarioId], references: [id])
+
+  rangoEdadMoldable String?
+  fechaNacimiento   DateTime?
+  genero            String?
+  pronombres        String?
+  raza              String?
+  etnicidad         String?
+  pais              String?
+  ciudad            String?
+  codigoPostal      String?
+  telefono          String?
+  idiomasHablados   String[]
+  ciudadania        String?
+  educacion         String?
+  rangoPeso         String?
+  rangoAltura       String?
+  tatuaje           String?
+  cicatriz          String?
+  empleadoActual    String?
+  estudianteActual  String?
+  experienciaPrevia String?
+  notas             String?   @db.Text()
+
+  fechaCreacion      DateTime
+  fechaActualizacion DateTime?
+}
+
+model Facultad {
+  id     String @id @default(uuid())
+  nombre String
+  codigo String
+  color  String
+
+  fechaCreacion DateTime
+  cursos        Curso[]
+}
+
+model Carrera {
+  id     String @id @default(uuid())
+  nombre String
+
+  fechaCreacion DateTime
+
+  cursos Curso[]
+}
+
+model Curso {
+  id             String   @id @default(uuid())
+  nombre         String
+  cicloAcademico String
+  resumen        String?  @db.Text()
+  objetivos      String?  @db.Text()
+  fechaCreacion  DateTime
+
+  facultadId String
+  carreraId  String?
+
+  Carrera    Carrera?    @relation(fields: [carreraId], references: [id])
+  Facultad   Facultad    @relation(fields: [facultadId], references: [id])
+  Escenarios Escenario[]
+
+  @@unique([nombre, cicloAcademico])
+}
+
+model Escenario {
+  id             String @id @default(uuid())
+  cicloAcademico String
+  cursoId        String
+
+  // Datos generales =========================================
+  nombreEscenario          String
+  publicoObjetivo          String?
+  EscenarioDocentes        EscenarioDocente[]
+  pensamientoIntegrador    String?            @db.Text()
+  autogestion              String?            @db.Text()
+  comunicacion             String?            @db.Text()
+  liderazgo                String?            @db.Text()
+  eticaResponsabilidad     String?            @db.Text()
+  innovacionEmprendimiento String?            @db.Text()
+
+  competenciasCognitivas  String[]
+  competenciasAprendizaje String[]
+  competenciasGrupales    String[]
+
+  resultadoAprendizaje String @db.Text()
+  unidadAprendizaje    String @db.Text()
+  introduccion         String @db.Text()
+
+  tipoSimulacion  String? //ALTA, MEDIANA, BAJA
+  zonaAprendizaje String? // 0, 1, 2,3,4
+
+  Curso         Curso    @relation(fields: [cursoId], references: [id])
+  fechaCreacion DateTime
+}
+
+model Guia {
+  id String @id @default(uuid())
+
+  titulo          String
+  escenarioId     String?
+  escenarioNombre String
+  tipo            String
+
+  facultadId     String?
+  facultadNombre String?
+  carreraId      String?
+  carreraNombre  String?
+  cursoId        String?
+  cursoNombre    String?
+
+  publicoObjetivo String?
+  duracion        String?
+  autor           String?
+  objetivo        String? @db.Text()
+  resumen         String? @db.Text()
+
+  estado  String @default("BORRADOR")
+  version String @default("1.0")
+
+  formData    Json
+  attachments Json
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([estado])
+  @@index([fechaActualizacion])
+  @@index([facultadId])
+  @@index([carreraId])
+  @@index([cursoId])
+  @@index([escenarioId])
+}
+
+model EscenarioDocente {
+  id          String @id @default(uuid())
+  escenarioId String
+  docenteId   String
+
+  Escenario Escenario @relation(fields: [escenarioId], references: [id])
+  Docente   Usuario   @relation(fields: [docenteId], references: [id])
+}
+
+model ItemMaestro {
+  id                          String  @id @default(uuid())
+  codigo                      String
+  nombre                      String
+  descripcion                 String? @db.Text()
+  categoria                   String //FUNGIBLE,DISPOSITIVO,EQUIPO
+  unitType                    String  @default("unit")
+  unidadCentral               String
+  factor                      Float
+  unidadSatelite              String
+  precio                      Float
+  precioUnitario              Float
+  generoSimulador             String?
+  quePuedeHacerSimulador      String? @db.Text()
+  simulacionesQuePuedeHacer   String? @db.Text()
+  codigoEspecialSimulador     String?
+  ultimaReservaAsignada       String? @db.Text()
+  ultimoMovimientoSimuladorId String?
+  ultimoPrestamoUsuarioId     String?
+
+  ultimoMovimientoSimulador MovimientoAlmacen? @relation("ItemMaestroUltimoMovimientoSimulador", fields: [ultimoMovimientoSimuladorId], references: [id], onDelete: SetNull)
+  ultimoPrestamoUsuario     Usuario?           @relation("ItemMaestroUltimoPrestamoUsuario", fields: [ultimoPrestamoUsuarioId], references: [id], onDelete: SetNull)
+
+  fechaCreacion DateTime
+
+  itemCentral        Item?
+  movimientosDetalle MovimientoAlmacenDetalle[]
+  stockAlmacenes     StockAlmacen[]
+  solicitudes        SolicitudReabastecimiento[]
+
+  @@index([ultimoMovimientoSimuladorId])
+  @@index([ultimoPrestamoUsuarioId])
+}
+
+model Item {
+  id               String    @id @default(uuid())
+  codigo           String    @unique
+  nombre           String
+  descripcion      String?   @db.Text()
+  unidadMedida     String
+  tipo             String
+  operacion        String
+  ubicacion        String? // Esto en caso sea por ejemplo simulador, debemos de saber en que lugar se encuentra
+  almacen          String    @default("MOLINA") // Es por sede MOLINA, SMP
+  stockMinimo      Float     @default(0)
+  stockMaximo      Float     @default(0)
+  stockActual      Float     @default(0)
+  precio           Float     @default(0)
+  fechaVencimiento DateTime?
+  qr               Boolean   @default(false) // valida si el qr ya fue creado o no
+  image            String?
+  itemMaestroId    String?   @unique
+
+  fechaCreacion DateTime
+
+  itemMaestro ItemMaestro? @relation(fields: [itemMaestroId], references: [id], onDelete: SetNull)
+}
+
+model Almacen {
+  id            Int      @id
+  nombre        String
+  tipo          String // CENTRAL, SATELLITE
+  floor         String?
+  activo        Boolean  @default(true)
+  fechaCreacion DateTime @default(now())
+
+  movimientosOrigen  MovimientoAlmacen[]         @relation("MovimientoOrigen")
+  movimientosDestino MovimientoAlmacen[]         @relation("MovimientoDestino")
+  stocks             StockAlmacen[]
+  solicitudes        SolicitudReabastecimiento[]
+}
+
+model MovimientoAlmacen {
+  id                 String    @id @default(uuid())
+  tipo               String // INGRESO_COMPRA, SALIDA, TRANSFERENCIA, AJUSTE
+  estado             String    @default("BORRADOR") // BORRADOR, CONFIRMADO, ANULADO
+  sourceWarehouseId  Int?
+  targetWarehouseId  Int?
+  codigoGuia         String?
+  codigoFactura      String?
+  proveedor          String?
+  pdfUrl             String?
+  observacion        String?   @db.Text()
+  origenSistema      String?
+  fechaCreacion      DateTime  @default(now())
+  fechaActualizacion DateTime  @updatedAt
+  fechaConfirmacion  DateTime?
+  fechaAnulacion     DateTime?
+
+  sourceWarehouse             Almacen?                   @relation("MovimientoOrigen", fields: [sourceWarehouseId], references: [id], onDelete: SetNull)
+  targetWarehouse             Almacen?                   @relation("MovimientoDestino", fields: [targetWarehouseId], references: [id], onDelete: SetNull)
+  solicitudReabastecimiento   SolicitudReabastecimiento? @relation("SolicitudReabastecimientoMovimiento")
+  simuladoresUltimoMovimiento ItemMaestro[]              @relation("ItemMaestroUltimoMovimientoSimulador")
+  detalles                    MovimientoAlmacenDetalle[]
+
+  @@index([tipo, estado])
+  @@index([sourceWarehouseId])
+  @@index([targetWarehouseId])
+}
+
+model MovimientoAlmacenDetalle {
+  id             String @id @default(uuid())
+  movimientoId   String
+  itemMaestroId  String
+  codigoSnapshot String
+  nombreSnapshot String
+  cantidad       Float
+  precioUnitario Float
+  moneda         String @default("PEN")
+  precioSoles    Float
+  subtotal       Float
+
+  movimiento  MovimientoAlmacen @relation(fields: [movimientoId], references: [id], onDelete: Cascade)
+  itemMaestro ItemMaestro       @relation(fields: [itemMaestroId], references: [id], onDelete: Restrict)
+
+  @@index([movimientoId])
+  @@index([itemMaestroId])
+}
+
+model StockAlmacen {
+  id                 String   @id @default(uuid())
+  almacenId          Int
+  itemMaestroId      String
+  cantidad           Float    @default(0)
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  almacen     Almacen     @relation(fields: [almacenId], references: [id], onDelete: Cascade)
+  itemMaestro ItemMaestro @relation(fields: [itemMaestroId], references: [id], onDelete: Restrict)
+
+  @@unique([almacenId, itemMaestroId])
+  @@index([almacenId])
+  @@index([itemMaestroId])
+}
+
+model SolicitudReabastecimiento {
+  id                     String    @id @default(uuid())
+  almacenId              Int
+  itemMaestroId          String
+  cantidad               Float
+  cantidadAprobada       Float?
+  observacion            String?   @db.Text()
+  estado                 String    @default("PENDIENTE")
+  comentarioAlmacenista  String?   @db.Text()
+  comentarioModificacion String?   @db.Text()
+  solicitadaPorId        String
+  revisadaPorId          String?
+  modificadaPorId        String?
+  movimientoId           String?   @unique
+  fechaSolicitud         DateTime  @default(now())
+  fechaRevision          DateTime?
+  fechaModificacion      DateTime?
+  fechaActualizacion     DateTime  @updatedAt
+
+  almacen       Almacen            @relation(fields: [almacenId], references: [id], onDelete: Restrict)
+  itemMaestro   ItemMaestro        @relation(fields: [itemMaestroId], references: [id], onDelete: Restrict)
+  solicitadaPor Usuario            @relation("SolicitudReabastecimientoSolicitante", fields: [solicitadaPorId], references: [id], onDelete: Restrict)
+  revisadaPor   Usuario?           @relation("SolicitudReabastecimientoRevisor", fields: [revisadaPorId], references: [id], onDelete: SetNull)
+  modificadaPor Usuario?           @relation("SolicitudReabastecimientoModificador", fields: [modificadaPorId], references: [id], onDelete: SetNull)
+  movimiento    MovimientoAlmacen? @relation("SolicitudReabastecimientoMovimiento", fields: [movimientoId], references: [id], onDelete: SetNull)
+
+  @@index([estado])
+  @@index([almacenId])
+  @@index([solicitadaPorId])
+  @@index([revisadaPorId])
+  @@index([modificadaPorId])
+}
+
+model Notificacion {
+  id                 String    @id @default(uuid())
+  usuarioId          String
+  titulo             String
+  mensaje            String    @db.Text()
+  tipo               String
+  referenciaId       String?
+  leidaEn            DateTime?
+  fechaCreacion      DateTime  @default(now())
+  fechaActualizacion DateTime  @updatedAt
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, leidaEn])
+  @@index([tipo])
+}
+
+model Ambiente {
+  id            String   @id @default(uuid())
+  codigo        String   @unique
+  nombre        String
+  tipo          String   @default("HABILIDADES") // HABILIDADES, CONSULTORIO, FANTOMAS, HAPTICOS
+  capacidad     Int      @default(6)
+  piso          Int?
+  estado        String   @default("active") // active, inactive
+  fechaCreacion DateTime @default(now())
+
+  reservas Reserva[]
+
+  @@index([tipo])
+  @@index([piso])
+  @@index([estado])
+}
+
+model Reserva {
+  id               String  @id @default(uuid())
+  titulo           String
+  fecha            String // YYYY-MM-DD
+  horaInicio       String // HH:mm
+  horaFin          String // HH:mm
+  tipoReserva      String // ACADEMICO_CURRICULAR, EXTERNO_ALQUILER, MANTENIMIENTO, VISITA_GUIADA, CAPACITACION_INTERNA, ACADEMICO_EXTRACURRICULAR
+  subtipoAcademico String? // PRACTICA, EVALUACION, ECOE
+  estado           String  @default("PROGRAMADA") // PROGRAMADA, CONFIRMADA, PENDIENTE, CANCELADA, REPROGRAMADA
+
+  // Distribución por ambientes (distributionPlan)
+  distributionJson String? @db.Text() // JSON array de {date, environmentId, start, end}
+
+  // Académico curricular
+  facultyId  String?
+  courseId   String?
+  scenarioId String?
+
+  // Datos generales
+  ambienteId     String?
+  ambienteNombre String?
+  piso           String?
+
+  // Recursos
+  actoresSimuladosJson String? @db.Text() // JSON array de {profile, age, reaction}
+  materialesJson       String? @db.Text() // JSON array de {id, name, quantity}
+  simuladoresJson      String? @db.Text() // JSON array de {id, name, quantity}
+
+  // Verificación
+  verificacionJson String? @db.Text() // JSON de {responsible, certifiedAllReady, checklist, comments}
+
+  // Metadatos
+  notas              String?  @db.Text()
+  reprogramadaA      String? // fecha a la que fue reprogramada
+  comentarioEstado   String?  @db.Text()
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  Ambiente    Ambiente?           @relation(fields: [ambienteId], references: [id])
+  grabaciones Grabacion[]
+  evaluacion  EvaluacionSesion?
+  checklist   ChecklistPreSesion?
+
+  @@index([estado])
+  @@index([fecha])
+  @@index([facultyId])
+  @@index([courseId])
+  @@index([scenarioId])
+  @@index([ambienteId])
+}
+
+model Grabacion {
+  id                 String    @id @default(uuid())
+  reservaId          String
+  iniciadaPorId      String
+  deviceType         String
+  fileUrl            String?
+  fileSize           Int?
+  durationSeconds    Int?
+  estado             String    @default("GRABANDO")
+  notasJson          String?   @db.Text()
+  marcadoresJson     String?   @db.Text()
+  reserva            Reserva   @relation(fields: [reservaId], references: [id])
+  iniciadaPor        Usuario   @relation(fields: [iniciadaPorId], references: [id])
+  fechaInicio        DateTime  @default(now())
+  fechaFin           DateTime?
+  fechaActualizacion DateTime  @updatedAt
+
+  @@index([reservaId])
+  @@index([iniciadaPorId])
+  @@index([estado])
+}
+
+model EvaluacionSesion {
+  id                 String   @id @default(uuid())
+  reservaId          String   @unique
+  evaluadorId        String
+  rubricaJson        String   @db.Text()
+  puntajeTotal       Float?
+  puntajeMaximo      Float?
+  comentarioGeneral  String?  @db.Text()
+  estado             String   @default("BORRADOR")
+  reserva            Reserva  @relation(fields: [reservaId], references: [id])
+  evaluador          Usuario  @relation(fields: [evaluadorId], references: [id])
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+}
+
+model ChecklistPreSesion {
+  id                 String    @id @default(uuid())
+  reservaId          String    @unique
+  completadoPorId    String?
+  itemsJson          String    @db.Text()
+  todosListos        Boolean   @default(false)
+  comentarios        String?   @db.Text()
+  reserva            Reserva   @relation(fields: [reservaId], references: [id])
+  completadoPor      Usuario?  @relation(fields: [completadoPorId], references: [id])
+  fechaCompletado    DateTime?
+  fechaActualizacion DateTime  @updatedAt
+}

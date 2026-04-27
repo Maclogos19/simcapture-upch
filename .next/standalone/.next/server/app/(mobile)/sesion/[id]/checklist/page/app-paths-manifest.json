@@ -1,0 +1,3 @@
+{
+  "/(mobile)/sesion/[id]/checklist/page": "app/(mobile)/sesion/[id]/checklist/page.js"
+}
